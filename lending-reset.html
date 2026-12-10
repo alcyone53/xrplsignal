@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Native Lending Reset: What Happened and Why It Matters — XRPL Signal</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p {
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+  article h3 {
+    font-size: 1.15rem;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+
+  .callout {
+    background: rgba(31,111,235,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol {
+    margin: 0 0 18px 24px;
+    font-size: 1rem;
+  }
+  li { margin-bottom: 8px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="/" style="color:inherit;text-decoration:none;">XRPL <span>Signal</span></a></h1>
+    <div class="tagline">Daily intelligence from the XRP Ledger — curated, not aggregated.</div>
+  </div>
+  <nav>
+    <a href="/">Digest</a>
+    <a href="#" class="active">Explainers</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">December 10, 2026 · Governance Explainer</div>
+
+  <h2>Native Lending Reset: What Happened and Why It Matters</h2>
+  <p class="subtitle">All three XRPL lending amendments lost validator majority on December 1. Here's the full picture — what failed, why, and what comes next.</p>
+
+  <h3>What happened</h3>
+  <p>On December 1, 2026, at ledger 108,697,601, three amendments that would have brought native lending to the XRP Ledger mainnet — <strong>LendingProtocol</strong>, <strong>LendingProtocolV1_1</strong>, and <strong>SingleAssetVault</strong> — simultaneously fell below the &gt;80% validator support threshold required for activation. The on-chain event is recorded as <code>tfLostMajority</code>.</p>
+
+  <p>The collapse was sudden but not unexpected. Support had been hovering near the boundary for days: 30 of 35 validators on November 27, dropping to 29–30 by November 28, then hitting exactly 28 of 35 at 16:50 UTC on December 1. Because activation requires <em>strictly more than</em> 80% sustained for two weeks, 28/35 (exactly 80%) was insufficient. The amendments lost majority on the very next ledger.</p>
+
+  <h3>Why it happened</h3>
+  <p>The proximate cause: <strong>Ripple withdrew its own validator votes</strong> after a final software review and formal verification process surfaced issues in the lending implementation. Ripple operates one of the most influential validators on the network; when it pulls support, smaller validators follow.</p>
+
+  <div class="callout">
+    <strong>Key distinction:</strong> This is a delay, not a cancellation. The amendments aren't dead code or rejected proposals. They're unfinished work that needs fixes before re-submission. Once Ripple ships corrected software and re-requests votes, the two-week clock restarts from zero.
+  </div>
+
+  <h3>What the three amendments were</h3>
+  <ul>
+    <li><strong>LendingProtocol (XLS-65):</strong> Core lending primitives — loan objects, interest accrual, collateralization ratios, and liquidation mechanics natively on-ledger.</li>
+    <li><strong>LendingProtocolV1_1:</strong> Refinements to the base protocol based on early testing feedback.</li>
+    <li><strong>SingleAssetVault (XLS-66):</strong> Multi-Purpose Token (MPT) based depositor shares for single-asset vaults, enabling loan brokers and structured lending products.</li>
+  </ul>
+
+  <p>Originally designed by Vito Tumas in April 2024, these amendments represented the most significant DeFi primitive addition to XRPL since AMMs launched. Native lending would have eliminated the need for off-chain orchestration layers, bringing lending mechanics directly into the ledger's consensus model.</p>
+
+  <h3>What comes next</h3>
+  <ol>
+    <li><strong>Ripple ships fixes.</strong> The formal verification issues must be resolved in code. Timeline unknown — depends on severity of findings.</li>
+    <li><strong>Re-submission to validators.</strong> Once updated software passes internal review, Ripple requests validator votes again. Support tracking resumes.</li>
+    <li><strong>Two-week sustained majority.</strong> Even with renewed support, the &gt;80% threshold must hold continuously for 14 days before activation. No shortcuts.</li>
+    <li><strong>No guaranteed date.</strong> As of December 10, there is no announced timeline for re-submission or activation.</li>
+  </ol>
+
+  <h3>Why this matters beyond lending</h3>
+  <p>This reset is a reminder that XRPL governance is genuinely decentralized. Ripple doesn't unilaterally push changes through — it needs broad validator consensus, and when its own validators signal problems, the process halts. That's working as designed, even when the outcome is frustrating for builders.</p>
+
+  <p>For anyone building lending-adjacent products on XRPL: treat native lending as <em>delayed infrastructure</em>, not cancelled. The architectural vision remains valid. Off-chain lending solutions (like those already operating on XRPL DEXes) will continue serving the market in the interim, but the native layer — when it arrives — changes what's possible at the protocol level.</p>
+
+  <div class="callout">
+    <strong>Bottom line:</strong> Native lending didn't fail. It paused. The difference matters: paused means fixable, re-submittable, and eventually activatable. Cancelled would mean abandoned code and dead proposals. This is the former.
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>XRPL Signal · Independent curation of XRP Ledger news and analysis.</p>
+  <p style="margin-top:6px;">Built by someone who reads the ledger so you don't have to. <a href="#">Get in touch</a> · <a href="#">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>
