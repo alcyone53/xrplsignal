@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — XRPL Signal</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p {
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+  article h3 {
+    font-size: 1.15rem;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+
+  .callout {
+    background: rgba(31,111,235,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol {
+    margin: 0 0 18px 24px;
+    font-size: 1rem;
+  }
+  li { margin-bottom: 8px; }
+
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+  }
+
+  a { color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="/" style="color:inherit;text-decoration:none;">XRPL <span>Signal</span></a></h1>
+    <div class="tagline">Daily intelligence from the XRP Ledger — curated, not aggregated.</div>
+  </div>
+  <nav>
+    <a href="/">Digest</a>
+    <a href="/#explainers">Explainers</a>
+    <a href="/about.html" class="active">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">About this project</div>
+
+  <h2>Curated, not aggregated.</h2>
+  <p class="subtitle">XRPL Signal is an independent digest of the XRP Ledger — every story read at its source, every item explained for humans.</p>
+
+  <h3>What this is</h3>
+  <p>The XRP Ledger moves fast. Validator votes flip amendments overnight, protocol upgrades activate on a specific ledger index, and ecosystem builders ship in public. But coverage stays scattered — across governance forums, validator lists, and press releases that assume you already know what an AMM or a <code>tfLostMajority</code> is.</p>
+
+  <p>XRPL Signal pulls the signal out: a digest of what actually happened on the ledger, plus deeper explainers when the mechanics matter more than the headline.</p>
+
+  <h3>How it works</h3>
+  <p>Curated, not aggregated — that's the whole promise. Every item is read at its primary source before it appears here: ledger records, validator votes, official documentation, regulator releases. Nothing gets scraped off a wire service, and every story carries a plain-language take on why it matters.</p>
+
+  <p>When a topic deserves more than a paragraph — how AMMs price trades, what happened to native lending, whether quantum threats are real — it becomes an explainer. Those live in the <a href="/#explainers">Explainers</a> section of the digest.</p>
+
+  <h3>What we cover</h3>
+  <ul>
+    <li><strong>Governance</strong> — validator votes, amendments, and what they change</li>
+    <li><strong>Protocol &amp; security</strong> — upgrades, audits, and long-horizon risks</li>
+    <li><strong>DeFi &amp; tokens</strong> — liquidity, AMMs, RLUSD and the stablecoin ecosystem</li>
+    <li><strong>Policy</strong> — regulation that touches the ledger</li>
+    <li><strong>Builders</strong> — projects shipping on XRPL</li>
+  </ul>
+
+  <h3>Who's behind this</h3>
+  <p>An independent project — not affiliated with Ripple, the XRPL Foundation, or any token issuer. No sponsored posts and no paid placements; if that ever changes, it will be labeled clearly.</p>
+
+  <p>Built by someone who reads the ledger so you don't have to. Nothing here is financial advice — just curation and analysis for people who want to understand the ecosystem.</p>
+
+  <h3>Get in touch</h3>
+  <p>Spotted something we missed? Disagree with a take? Want a topic explained next?</p>
+  <ul>
+    <li>X: <a href="https://x.com/xrpl_signal">@xrpl_signal</a></li>
+    <li>Email: <a href="mailto:xrplsignal@pm.me">xrplsignal@pm.me</a></li>
+  </ul>
+
+</article>
+</main>
+
+<footer>
+  <p>XRPL Signal · Independent curation of XRP Ledger news and analysis.</p>
+  <p style="margin-top:6px;">Built by someone who reads the ledger so you don't have to. <a href="mailto:xrplsignal@pm.me">Get in touch</a> · <a href="/about.html">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>
