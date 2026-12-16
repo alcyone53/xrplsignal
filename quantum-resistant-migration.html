@@ -1,84 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="XRPL AlphaNet completes migration of all 21 cryptographic keys to quantum-resistant signature algorithms.">
-    <title>XRPL AlphaNet Completes Quantum-Resistant Key Migration | XRPL Signal</title>
-    <link rel="canonical" href="https://xrplsignal.com/quantum-resistant-migration.html">
-    <link rel="icon" href="/favicon.ico">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem; background: #fafafa; }
-        header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 2rem; }
-        h1 { font-size: 1.8rem; color: #1a1a1a; margin-bottom: 0.5rem; }
-        .meta { color: #666; font-size: 0.9rem; }
-        .meta a { color: #2563eb; text-decoration: none; }
-        .meta a:hover { text-decoration: underline; }
-        h2 { font-size: 1.3rem; color: #1a1a1a; margin-top: 2rem; margin-bottom: 1rem; }
-        h3 { font-size: 1.1rem; color: #333; margin-top: 1.5rem; margin-bottom: 0.75rem; }
-        p { margin-bottom: 1rem; }
-        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: white; }
-        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background: #f5f5f5; font-weight: 600; }
-        tr:hover { background: #fafafa; }
-        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
-        li { margin-bottom: 0.5rem; }
-        blockquote { border-left: 4px solid #2563eb; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; color: #555; }
-        .sources { background: #f0f7ff; padding: 1rem; border-radius: 6px; margin-top: 2rem; }
-        .sources h3 { margin-top: 0; }
-        footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: 0.9rem; }
-        footer a { color: #2563eb; text-decoration: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="XRPL AlphaNet completes migration of all 21 cryptographic keys to quantum-resistant signature algorithms.">
+<title>XRPL AlphaNet Completes Quantum-Resistant Key Migration | XRPL Signal</title>
+<link rel="canonical" href="https://xrplsignal.com/quantum-resistant-migration.html">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p {
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+  article h3 {
+    font-size: 1.15rem;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+
+  .callout {
+    background: rgba(31,111,235,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; background: var(--surface); }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .sources { background: var(--surface); border: 1px solid var(--border); padding: 16px 20px; border-radius: 6px; margin-top: 32px; font-size: 0.9rem; color: var(--muted); }
+  .sources h3 { margin-top: 0; }
+
+  ul, ol {
+    margin: 0 0 18px 24px;
+    font-size: 1rem;
+  }
+  li { margin-bottom: 8px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
 <body>
-    <header>
-        <h1>XRPL AlphaNet Completes Quantum-Resistant Key Migration</h1>
-        <div class="meta">
-            <time datetime="2026-12-13">December 13, 2026</time> | 
-            <a href="/">XRPL Signal</a>
-        </div>
-    </header>
+<div class="container">
 
-    <main>
-        <p>The XRP Ledger Foundation has confirmed that its AlphaNet test network completed migration of all 21 cryptographic keys to quantum-resistant signature algorithms on December 3, 2024.</p>
+<header>
+  <div class="brand">
+    <h1><a href="/" style="color:inherit;text-decoration:none;">XRPL <span>Signal</span></a></h1>
+    <div class="tagline">Daily Intel from the XRP Ledger</div>
+  </div>
+  <nav>
+    <a href="/" class="active">Digest</a>
+    <a href="/#explainers">Explainers</a>
+    <a href="/about.html">About</a>
+  </nav>
+</header>
 
-        <h2>Key Facts</h2>
-        <table>
-            <tr><th>Detail</th><th>Information</th></tr>
-            <tr><td><strong>Network</strong></td><td>AlphaNet (XRPL developer testnet)</td></tr>
-            <tr><td><strong>Completion Date</strong></td><td>December 3, 2024</td></tr>
-            <tr><td><strong>Keys Migrated</strong></td><td>21 total (6 validator nodes + UNL publishers)</td></tr>
-            <tr><td><strong>Algorithms Used</strong></td><td>ML-DSA-44 (Dilithium), UOV signatures</td></tr>
-            <tr><td><strong>Mainnet Target</strong></td><td>2028 (per XRPL Foundation timeline)</td></tr>
-            <tr><td><strong>Announced By</strong></td><td>Denis Angell, CTO of XRPL Foundation</td></tr>
-        </table>
+<main>
+<article>
+  <div class="post-meta">December 13, 2026 · Security</div>
 
-        <h2>Technical Details</h2>
-        <p>The migration involved two rounds of testing on AlphaNet without requiring a network reset. Transactions including payments, DEX operations, and NFT transfers were verified using post-quantum signature schemes during the drills.</p>
-        
-        <p>Developers are currently evaluating the Falcon signature scheme as a next phase of testing.</p>
+  <h2>XRPL AlphaNet Completes Quantum-Resistant Key Migration</h2>
+  <p class="subtitle">The XRPL's developer test network completed moving all 21 of its cryptographic keys to quantum-resistant signatures — preparation for protecting the live ledger in the future.</p>
 
-        <h2>Context</h2>
-        <p>XRPL currently uses elliptic curve cryptography (secp256k1) on mainnet, which could theoretically be vulnerable to future quantum computing advances. The quantum-resistant migration is a proactive security measure ahead of anticipated quantum computing capabilities.</p>
-        
-        <p>The mainnet upgrade timeline targets 2028, allowing time for additional testing and validator preparation.</p>
+  <p>The XRP Ledger Foundation has confirmed that its AlphaNet test network completed migration of all 21 cryptographic keys to quantum-resistant signature algorithms on December 3, 2024.</p>
 
-        <div class="sources">
-            <h3>Sources</h3>
-            <ul>
-                <li>CryptoSlate: "XRPL flips to quantum-safe signatures"</li>
-                <li>CoinTurk: "XRPL Foundation confirms AlphaNet fully quantum-resistant with Dilithium"</li>
-                <li>BSCNews: "XRP Ledger Developers Begin Moving AlphaNet Validator Keys to Quantum-Resistant Signatures"</li>
-                <li>ChainCatcher: "The XRPL testnet has completed two rounds of quantum-resistant migration"</li>
-                <li>KuCoin: "XRPL Testnet Completes Two Rounds of Quantum-Resistant Migration"</li>
-                <li>Crowdfund Insider: "XRP Ledger Quantum Resistant Tests Mark Key Security Milestone"</li>
-            </ul>
-        </div>
-    </main>
+  <h3>Key Facts</h3>
+  <table>
+    <tr><th>Detail</th><th>Information</th></tr>
+    <tr><td><strong>Network</strong></td><td>AlphaNet (XRPL developer testnet)</td></tr>
+    <tr><td><strong>Completion Date</strong></td><td>December 3, 2024</td></tr>
+    <tr><td><strong>Keys Migrated</strong></td><td>21 total (6 validator nodes + UNL publishers)</td></tr>
+    <tr><td><strong>Algorithms Used</strong></td><td>ML-DSA-44 (Dilithium), UOV signatures</td></tr>
+    <tr><td><strong>Mainnet Target</strong></td><td>2028 (per XRPL Foundation timeline)</td></tr>
+    <tr><td><strong>Announced By</strong></td><td>Denis Angell, CTO of XRPL Foundation</td></tr>
+  </table>
 
-    <footer>
-        <p><a href="/">← Back to XRPL Signal</a></p>
-    </footer>
+  <h3>Technical Details</h3>
+  <p>The migration involved two rounds of testing on AlphaNet without requiring a network reset. Transactions including payments, DEX operations, and NFT transfers were verified using post-quantum signature schemes during the drills.</p>
+
+  <p>Developers are currently evaluating the Falcon signature scheme as a next phase of testing.</p>
+
+  <h3>Context</h3>
+  <p>XRPL currently uses elliptic curve cryptography (secp256k1) on mainnet, which could theoretically be vulnerable to future quantum computing advances. The quantum-resistant migration is a proactive security measure ahead of anticipated quantum computing capabilities.</p>
+
+  <p>The mainnet upgrade timeline targets 2028, allowing time for additional testing and validator preparation.</p>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ul>
+      <li>CryptoSlate: "XRPL flips to quantum-safe signatures"</li>
+      <li>CoinTurk: "XRPL Foundation confirms AlphaNet fully quantum-resistant with Dilithium"</li>
+      <li>BSCNews: "XRP Ledger Developers Begin Moving AlphaNet Validator Keys to Quantum-Resistant Signatures"</li>
+      <li>ChainCatcher: "The XRPL testnet has completed two rounds of quantum-resistant migration"</li>
+      <li>KuCoin: "XRPL Testnet Completes Two Rounds of Quantum-Resistant Migration"</li>
+      <li>Crowdfund Insider: "XRP Ledger Quantum Resistant Tests Mark Key Security Milestone"</li>
+    </ul>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>XRPL Signal · Independent curation of XRP Ledger news and analysis.</p>
+  <p style="margin-top:6px;">Driven by our passion for everything the XRP Ledger is, and will become. <a href="mailto:xrplsignal@pm.me">Get in touch</a> · <a href="/about.html">About this project</a></p>
+</footer>
+
+</div>
 </body>
 </html>
